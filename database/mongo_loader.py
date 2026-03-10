@@ -5,6 +5,7 @@ Reads the cars.csv file and stores rows into a MongoDB collection.
 
 import csv
 import re
+import os
 from typing import Dict, Any
 
 from pymongo import MongoClient
@@ -21,7 +22,7 @@ def _normalize_field_name(name: str) -> str:
 
 def load_csv_to_mongo(
     csv_path: str = "cars.csv",
-    mongo_uri: str = "mongodb://localhost:27017",
+    mongo_uri: str = None,
     db_name: str = "car_mindmap",
     collection_name: str = "cars_raw",
     clear_collection: bool = True,
@@ -39,6 +40,10 @@ def load_csv_to_mongo(
     Returns:
         Number of inserted documents.
     """
+    # Prefer explicit URI, then env var, then local default
+    if mongo_uri is None:
+        mongo_uri = os.environ.get("MONGODB_URI", "mongodb://localhost:27017")
+
     client = MongoClient(mongo_uri)
     db = client[db_name]
     collection = db[collection_name]

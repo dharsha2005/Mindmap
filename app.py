@@ -17,6 +17,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), 'mindmap'))
 from database.db_connection import get_database_connection
 from database.queries import QueryExecutor
 from database.mock_db import MockDatabaseConnection, MockQueryExecutor
+from database.mongodb_connection import get_mongodb_connection
+from database.mongodb_queries import CarMongoQueries
 from database.mongo_queries import MongoQueryExecutor
 from mindmap.graph_builder import GraphBuilder
 from mindmap.visualizer import MindMapVisualizer
@@ -37,22 +39,25 @@ class MindMapApp:
     """Main application class for generating mind maps from database data."""
     
     def __init__(self, db_host: str = 'localhost', db_name: str = 'car_database',
-                 db_user: str = 'root', db_password: str = '', output_dir: str = 'output'):
+                 db_user: str = 'root', db_password: str = '', output_dir: str = 'output',
+                 mongodb_uri: str = None):
         """
         Initialize the application.
         
         Args:
-            db_host: Database host
+            db_host: Database host (for MySQL)
             db_name: Database name
             db_user: Database username
             db_password: Database password
             output_dir: Output directory for visualizations
+            mongodb_uri: MongoDB connection URI
         """
         self.db_host = db_host
         self.db_name = db_name
         self.db_user = db_user
         self.db_password = db_password
         self.output_dir = output_dir
+        self.mongodb_uri = mongodb_uri or os.getenv('MONGODB_URI')
         
         # Initialize components
         self.db_connection = None
@@ -70,7 +75,31 @@ class MindMapApp:
         try:
             logger.info("Initializing database connection...")
             
-            # Try to connect to MySQL first
+            # Try MongoDB first if URI is provided
+            if self.mongodb_uri:
+                try:
+                    logger.info("Attempting MongoDB connection...")
+                    self.db_connection = get_mongodb_connection(self.mongodb_uri, self.db_name)
+                    
+                    if self.db_connection.test_connection():
+                        logger.info("MongoDB connection successful!")
+                        self.query_executor = CarMongoQueries(self.db_connection)
+                        self.using_mongo = True
+                        self.using_mock_data = False
+                        
+                        # Set up sample data if collection is empty
+                        if not self.db_connection.find_documents('companies'):
+                            logger.info("Setting up sample data in MongoDB...")
+                            self.query_executor.setup_sample_data()
+                        return
+                    else:
+                        raise Exception("MongoDB connection test failed")
+                        
+                except Exception as mongo_error:
+                    logger.warning(f"MongoDB connection failed: {mongo_error}")
+                    logger.info("Falling back to MySQL...")
+            
+            # Try MySQL
             try:
                 self.db_connection = get_database_connection(
                     host=self.db_host,
@@ -83,41 +112,25 @@ class MindMapApp:
                 if self.db_connection.test_connection():
                     logger.info("MySQL database connection successful!")
                     self.query_executor = QueryExecutor(self.db_connection)
-                    self.using_mock_data = False
                     self.using_mongo = False
-                    return
+                    self.using_mock_data = False
                 else:
                     raise Exception("MySQL connection test failed")
                     
             except Exception as mysql_error:
                 logger.warning(f"MySQL connection failed: {mysql_error}")
-                logger.info("Trying MongoDB dataset (cars.csv) ...")
-
-                try:
-                    # Use Mongo-backed dataset loaded from cars.csv
-                    self.query_executor = MongoQueryExecutor()
-                    test_results = self.query_executor.find_car_by_name("Swift")
-                    logger.info(
-                        "MongoDB connection successful, using cars_raw collection "
-                        "for mind map data ({} sample matches for 'Swift').".format(len(test_results))
-                    )
-                    self.using_mock_data = False
-                    self.using_mongo = True
-                    return
-                except Exception as mongo_error:
-                    logger.warning(f"MongoDB connection failed: {mongo_error}")
-                    logger.info("Falling back to in-memory mock data for demonstration...")
-                    
-                    # Fall back to mock data
-                    self.db_connection = MockDatabaseConnection()
-                    self.query_executor = MockQueryExecutor(self.db_connection)
-                    self.using_mock_data = True
-                    self.using_mongo = False
-                    logger.info("Mock database initialized successfully!")
+                logger.info("Falling back to mock data for demonstration...")
+                
+                # Fall back to mock data
+                self.db_connection = MockDatabaseConnection()
+                self.query_executor = MockQueryExecutor(self.db_connection)
+                self.using_mongo = False
+                self.using_mock_data = True
+                logger.info("Mock database initialized successfully!")
                 
         except Exception as e:
             logger.error(f"Failed to initialize database connection: {e}")
-            logger.error("Please check your database configuration and ensure MySQL is running.")
+            logger.error("Please check your database configuration and ensure database server is running.")
             sys.exit(1)
     
     def generate_mind_map(self, entity_name: str, visualization_type: str = 'interactive') -> str:
@@ -299,11 +312,16 @@ class MindMapApp:
         print("    Mind Map Generator - Interactive Mode")
         print("="*60)
         
-        if self.using_mock_data:
+        if self.using_mongo:
+            print(f"\n🍃 Using MongoDB Cloud Database")
+            print(f"Connected to: {self.mongodb_uri[:50]}...")
+        elif self.using_mock_data:
             print("\n🔶 Using Mock Data Mode")
-            print("MySQL is not available, so we're using sample data for demonstration.")
-            print("Available sample cars: Swift, Alto, WagonR, i20, Creta, Nexon, Tiago, City, Amaze")
+            print("Database not available, so we're using sample data for demonstration.")
+        else:
+            print("\n🐬 Using MySQL Database")
         
+        print("\nAvailable sample cars: Swift, Alto, WagonR, i20, Creta, Nexon, Tiago, City, Amaze")
         print("\nThis application generates mind maps from car database data.")
         print("You can search for cars, features, or specifications.")
         print("\nAvailable commands:")
@@ -399,6 +417,7 @@ def main():
     parser.add_argument('--db-name', type=str, default='car_database', help='Database name')
     parser.add_argument('--db-user', type=str, default='root', help='Database user')
     parser.add_argument('--db-password', type=str, default='', help='Database password')
+    parser.add_argument('--mongodb-uri', type=str, help='MongoDB connection URI')
     parser.add_argument('--interactive', '-i', action='store_true', help='Run in interactive mode')
     
     args = parser.parse_args()
@@ -410,7 +429,8 @@ def main():
             db_name=args.db_name,
             db_user=args.db_user,
             db_password=args.db_password,
-            output_dir=args.output
+            output_dir=args.output,
+            mongodb_uri=args.mongodb_uri
         )
         
         if args.interactive:

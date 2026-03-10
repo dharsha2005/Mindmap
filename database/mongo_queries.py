@@ -7,9 +7,9 @@ and visualization code can work without changes.
 """
 
 from typing import Any, Dict, List, Optional
+import os
 
 from pymongo import MongoClient
-
 
 class MongoQueryExecutor:
     """
@@ -25,10 +25,14 @@ class MongoQueryExecutor:
 
     def __init__(
         self,
-        mongo_uri: str = "mongodb://localhost:27017",
+        mongo_uri: str = None,
         db_name: str = "car_mindmap",
         collection_name: str = "cars_raw",
     ):
+        # Prefer explicit URI, then env var, then local default
+        if mongo_uri is None:
+            mongo_uri = os.environ.get("MONGODB_URI", "mongodb://localhost:27017")
+
         self.client = MongoClient(mongo_uri)
         self.db = self.client[db_name]
         self.collection = self.db[collection_name]
