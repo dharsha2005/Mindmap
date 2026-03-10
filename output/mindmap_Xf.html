@@ -1,0 +1,251 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #0f172a;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FFD93D", "highlight": {"background": "#0f172a", "border": "#FFD93D"}}, "font": {"color": "#e5e7eb"}, "id": 0, "label": "Search: Xf", "shape": "box", "size": 375.0, "title": "Type: Root\u003cbr/\u003eIs_Root: True"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 1, "label": "Xf 2.0 Prestige ()", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 5436329.0\u003cbr/\u003eCar_Id: 69b03088952c83a2a853b271"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#4ECDC4", "highlight": {"background": "#0f172a", "border": "#4ECDC4"}}, "font": {"color": "#e5e7eb"}, "id": 2, "label": "Jaguar", "shape": "box", "size": 250.0, "title": "Type: Company\u003cbr/\u003eCompany_Id: Jaguar"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 3, "label": "Fuel Type: Petrol", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 1"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 4, "label": "Body Type: Sedan", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 2"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 5, "label": "Seats: 5", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 3"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 6, "label": "Power Steering: Electric Power", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 4"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 7, "label": "Power Windows: All Windows", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 5"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 8, "label": "Transmission: Automatic", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 6"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 9, "label": "Drivetrain: RWD (Rear Wheel Drive)", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 7"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 10, "label": "Emission Norm: BS IV", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 8"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 11, "label": "Fuel System: Injection", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 9"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 12, "label": "Displacement: 1999 cc cc", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 1\u003cbr/\u003eUnit: cc"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 13, "label": "Cylinders: 4 ", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 2"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 14, "label": "City Mileage: 5.7 km/litre km/l", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 3\u003cbr/\u003eUnit: km/l"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 15, "label": "Highway Mileage: 13.12 km/litre km/l", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 4\u003cbr/\u003eUnit: km/l"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 16, "label": "ARAI Mileage: 13.12 km/litre km/l", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 5\u003cbr/\u003eUnit: km/l"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 17, "label": "Fuel Tank Capacity: 74 litres litres", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 6\u003cbr/\u003eUnit: litres"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 18, "label": "Length: 4961 mm mm", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 7\u003cbr/\u003eUnit: mm"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 19, "label": "Width: 2091 mm mm", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 8\u003cbr/\u003eUnit: mm"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 20, "label": "Height: 1460 mm mm", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 9\u003cbr/\u003eUnit: mm"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 21, "label": "Boot Space: 505 litres litres", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 10\u003cbr/\u003eUnit: litres"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 22, "label": "Power: 247PS@5500rpm ", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 11"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 23, "label": "Torque: 340Nm@1750-2000RPM ", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 12"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 24, "label": "Xe S Petrol ()", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 4498000.0\u003cbr/\u003eCar_Id: 69b03088952c83a2a853b26d"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 25, "label": "Xe S Diesel ()", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 4498000.0\u003cbr/\u003eCar_Id: 69b03088952c83a2a853b26e"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 26, "label": "Xe Se Diesel ()", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 4633000.0\u003cbr/\u003eCar_Id: 69b03088952c83a2a853b26f"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 27, "label": "Xe Se Petrol ()", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 4633000.0\u003cbr/\u003eCar_Id: 69b03088952c83a2a853b270"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 28, "label": "Xf 2.0 Portfolio ()", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 6073446.0\u003cbr/\u003eCar_Id: 69b03088952c83a2a853b272"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 0, "label": "", "title": "search_result", "to": 1}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "made_by", "to": 2}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 3}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 4}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 5}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 6}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 7}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 8}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 9}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 10}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 11}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 12}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 13}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 14}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 15}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 16}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 17}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 18}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 19}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 20}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 21}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 22}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 23}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 24}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 25}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 26}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 27}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 28}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": true, "stabilization": {"iterations": 150}, "barnesHut": {"gravitationalConstant": -9000, "centralGravity": 0.35, "springLength": 120, "springConstant": 0.03, "damping": 0.12}}, "nodes": {"shape": "box", "borderWidth": 1, "borderWidthSelected": 2, "color": {"border": "#0f172a", "background": "#1e293b", "highlight": {"border": "#38bdf8", "background": "#0f172a"}}, "font": {"size": 16, "color": "#e5e7eb", "face": "SegoeUI", "multi": "html"}, "margin": 10, "shadow": {"enabled": true, "color": "rgba(15,23,42,0.6)", "size": 10, "x": 0, "y": 4}}, "edges": {"width": 1.5, "color": {"color": "#64748b", "highlight": "#e5e7eb"}, "smooth": {"type": "cubicBezier", "roundness": 0.25}}, "interaction": {"hover": true, "tooltipDelay": 150, "zoomView": true, "dragView": true, "multiselect": true, "navigationButtons": true, "keyboard": {"enabled": true, "bindToWindow": true}}, "layout": {"improvedLayout": true}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    
+<script type="text/javascript">
+(function() {
+  // Ensure network is available from Pyvis
+  if (typeof network === "undefined" || !network.body || !network.body.data) {
+    return;
+  }
+
+  const nodesDataSet = network.body.data.nodes;
+  const edgesDataSet = network.body.data.edges;
+  if (!nodesDataSet || !edgesDataSet) {
+    return;
+  }
+
+  const allNodes = nodesDataSet.get();
+  const allEdges = edgesDataSet.get();
+
+  if (!allNodes.length) {
+    return;
+  }
+
+  // Build adjacency list
+  const neighbors = {};
+  allNodes.forEach(n => {
+    neighbors[n.id] = new Set();
+  });
+  allEdges.forEach(e => {
+    if (!neighbors[e.from]) { neighbors[e.from] = new Set(); }
+    if (!neighbors[e.to]) { neighbors[e.to] = new Set(); }
+    neighbors[e.from].add(e.to);
+    neighbors[e.to].add(e.from);
+  });
+
+  // Detect root nodes by title containing "Type: Root"
+  const rootIds = allNodes
+    .filter(n => (n.title || "").indexOf("Type: Root") !== -1)
+    .map(n => n.id);
+
+  if (!rootIds.length) {
+    return;
+  }
+
+  // Hide everything initially
+  nodesDataSet.update(allNodes.map(n => ({ id: n.id, hidden: true })));
+  edgesDataSet.update(allEdges.map(e => ({ id: e.id, hidden: true })));
+
+  // Build BFS levels starting from all roots
+  const visited = new Set(rootIds);
+  const levels = [];
+  let frontier = rootIds.slice();
+
+  if (frontier.length) {
+    levels.push(frontier.slice());
+  }
+
+  while (frontier.length) {
+    const next = [];
+    frontier.forEach(id => {
+      (neighbors[id] || []).forEach(nb => {
+        if (!visited.has(nb)) {
+          visited.add(nb);
+          next.push(nb);
+        }
+      });
+    });
+    if (!next.length) {
+      break;
+    }
+    levels.push(next);
+    frontier = next;
+  }
+
+  function showLevel(levelIndex) {
+    const levelNodeIds = levels[levelIndex] || [];
+    if (!levelNodeIds.length) {
+      return;
+    }
+
+    // Unhide nodes for this level
+    const nodeUpdates = levelNodeIds.map(id => ({ id: id, hidden: false }));
+    nodesDataSet.update(nodeUpdates);
+
+    // Unhide edges whose endpoints are now both visible
+    const visibleIds = new Set();
+    nodesDataSet.get().forEach(n => {
+      if (!n.hidden) {
+        visibleIds.add(n.id);
+      }
+    });
+
+    const edgeUpdates = [];
+    edgesDataSet.get().forEach(e => {
+      if (visibleIds.has(e.from) && visibleIds.has(e.to)) {
+        edgeUpdates.push({ id: e.id, hidden: false });
+      }
+    });
+    if (edgeUpdates.length) {
+      edgesDataSet.update(edgeUpdates);
+    }
+  }
+
+  const stepDelay = 1200; // ms between levels
+  let currentLevel = 0;
+
+  // Start after stabilization so motion feels smooth
+  network.once("stabilizationIterationsDone", function () {
+    showLevel(0);
+    currentLevel = 1;
+
+    function step() {
+      if (currentLevel >= levels.length) {
+        return;
+      }
+      showLevel(currentLevel);
+      currentLevel += 1;
+      if (currentLevel < levels.length) {
+        setTimeout(step, stepDelay);
+      }
+    }
+
+    setTimeout(step, stepDelay);
+  });
+})();
+</script>
+</body>
+</html>

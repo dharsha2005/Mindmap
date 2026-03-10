@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Cars - Mind Map Generator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-white">
+                <i class="fas fa-balance-scale text-warning me-3"></i>
+                Car Comparison Tool
+            </h1>
+            <p class="lead text-white-50">
+                Compare multiple cars side-by-side with interactive visualizations
+            </p>
+        </div>
+
+        <!-- Comparison Form -->
+        <div class="card feature-card mb-5">
+            <div class="card-body p-4">
+                <form method="post" class="row g-3">
+                    <div class="col-12">
+                        <label for="car_names" class="form-label fw-semibold">
+                            Car Names (comma-separated)
+                        </label>
+                        <input type="text"
+                               class="form-control form-control-lg"
+                               id="car_names"
+                               name="car_names"
+                               placeholder="e.g., Swift, Alto, i20, Creta"
+                               required>
+                        <div class="form-text">
+                            Enter 2-4 car names separated by commas to compare their features and specifications
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-balance-scale me-2"></i>
+                            Generate Comparison
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Compare Buttons -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h6 class="card-title">
+                    <i class="fas fa-bolt text-warning me-2"></i>
+                    Quick Comparisons
+                </h6>
+                <p class="card-text text-muted mb-3">
+                    Click any button below to quickly compare popular car combinations:
+                </p>
+                <div class="row g-2">
+                    <div class="col-md-6 col-lg-3">
+                        <button class="btn btn-outline-primary w-100"
+                                onclick="document.getElementById('car_names').value='Swift, Alto'">
+                            Swift vs Alto
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <button class="btn btn-outline-success w-100"
+                                onclick="document.getElementById('car_names').value='i20, Creta'">
+                            i20 vs Creta
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <button class="btn btn-outline-info w-100"
+                                onclick="document.getElementById('car_names').value='Swift, i20'">
+                            Swift vs i20
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <button class="btn btn-outline-warning w-100"
+                                onclick="document.getElementById('car_names').value='City, Amaze'">
+                            City vs Amaze
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6 class="card-title text-primary">
+                            <i class="fas fa-cogs me-2"></i>
+                            What Gets Compared?
+                        </h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Safety features (Airbags, ABS, etc.)
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Comfort features (AC, Seats, etc.)
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Technical specifications
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Price and model variants
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6 class="card-title text-success">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Visualization Features
+                        </h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Side-by-side comparison view
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Interactive mind map format
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Color-coded feature categories
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Zoom and pan controls
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Comparisons -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h6 class="card-title">
+                    <i class="fas fa-star text-warning me-2"></i>
+                    Popular Comparisons
+                </h6>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Comparison Type</th>
+                                <th>Cars</th>
+                                <th>Focus Area</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Hatchback Battle</td>
+                                <td>Swift vs i20</td>
+                                <td>Features & Performance</td>
+                            </tr>
+                            <tr>
+                                <td>Budget Friendly</td>
+                                <td>Alto vs WagonR</td>
+                                <td>Mileage & Price</td>
+                            </tr>
+                            <tr>
+                                <td>SUV Comparison</td>
+                                <td>Creta vs Nexon</td>
+                                <td>Space & Features</td>
+                            </tr>
+                            <tr>
+                                <td>Sedan Showdown</td>
+                                <td>City vs Amaze</td>
+                                <td>Comfort & Tech</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Auto-focus on input
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('car_names').focus();
+});
+</script>
+{% endblock %}

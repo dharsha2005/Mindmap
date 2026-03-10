@@ -1,0 +1,224 @@
+Mind Map Graph Summary
+==================================================
+
+Total Nodes: 19
+Total Edges: 18
+Graph Type: Directed
+Density: 0.0526
+
+Node Types:
+  Car: 4
+  Company: 1
+  Feature: 5
+  Root: 1
+  Specification: 8
+
+Node Details:
+--------------------------------------------------
+Node 0:
+  type: root
+  label: Search: Swift
+  color: #FFD93D
+  size: 3000
+  is_root: True
+
+Node 1:
+  type: car
+  label: Swift ZXI+ (2023)
+  color: #FF6B6B
+  size: 2500
+  price: 820000.0
+  car_id: 1
+
+Node 2:
+  type: company
+  label: Maruti Suzuki
+  color: #4ECDC4
+  size: 2000
+  company_id: 1
+  country: India
+
+Node 3:
+  type: feature
+  label: Airbags: Dual Airbags
+  color: #45B7D1
+  size: 1500
+  feature_id: 1
+  description: Safety airbags for driver and passengers
+
+Node 4:
+  type: feature
+  label: ABS: ABS with EBD
+  color: #45B7D1
+  size: 1500
+  feature_id: 2
+  description: Anti-lock Braking System
+
+Node 5:
+  type: feature
+  label: Power Steering: Electric
+  color: #45B7D1
+  size: 1500
+  feature_id: 3
+  description: Electric power assisted steering
+
+Node 6:
+  type: feature
+  label: Touchscreen Display: 7-inch
+  color: #45B7D1
+  size: 1500
+  feature_id: 7
+  description: Infotainment touchscreen
+
+Node 7:
+  type: feature
+  label: Bluetooth Connectivity: Yes
+  color: #45B7D1
+  size: 1500
+  feature_id: 8
+  description: Bluetooth connectivity
+
+Node 8:
+  type: specification
+  label: Engine Capacity: 1197 cc
+  color: #96CEB4
+  size: 1500
+  spec_id: 1
+  unit: cc
+
+Node 9:
+  type: specification
+  label: Mileage: 21.79 km/l
+  color: #96CEB4
+  size: 1500
+  spec_id: 2
+  unit: km/l
+
+Node 10:
+  type: specification
+  label: Power: 82 bhp
+  color: #96CEB4
+  size: 1500
+  spec_id: 3
+  unit: bhp
+
+Node 11:
+  type: specification
+  label: Torque: 112 Nm
+  color: #96CEB4
+  size: 1500
+  spec_id: 4
+  unit: Nm
+
+Node 12:
+  type: specification
+  label: Length: 3840 mm
+  color: #96CEB4
+  size: 1500
+  spec_id: 5
+  unit: mm
+
+Node 13:
+  type: specification
+  label: Ground Clearance: 180 mm
+  color: #96CEB4
+  size: 1500
+  spec_id: 8
+  unit: mm
+
+Node 14:
+  type: specification
+  label: Boot Space: 268 liters
+  color: #96CEB4
+  size: 1500
+  spec_id: 9
+  unit: liters
+
+Node 15:
+  type: specification
+  label: Fuel Tank Capacity: 37 liters
+  color: #96CEB4
+  size: 1500
+  spec_id: 10
+  unit: liters
+
+Node 16:
+  type: car
+  label: Swift ZXI (2022)
+  color: #FF6B6B
+  size: 2500
+  price: 780000.0
+  car_id: 2
+
+Node 17:
+  type: car
+  label: Alto LXi (2023)
+  color: #FF6B6B
+  size: 2500
+  price: 420000.0
+  car_id: 3
+
+Node 18:
+  type: car
+  label: WagonR ZXI (2023)
+  color: #FF6B6B
+  size: 2500
+  price: 580000.0
+  car_id: 4
+
+Edge Details:
+--------------------------------------------------
+Edge 0 -> 1:
+  relationship: search_result
+
+Edge 1 -> 2:
+  relationship: made_by
+
+Edge 1 -> 3:
+  relationship: has_feature
+
+Edge 1 -> 4:
+  relationship: has_feature
+
+Edge 1 -> 5:
+  relationship: has_feature
+
+Edge 1 -> 6:
+  relationship: has_feature
+
+Edge 1 -> 7:
+  relationship: has_feature
+
+Edge 1 -> 8:
+  relationship: has_specification
+
+Edge 1 -> 9:
+  relationship: has_specification
+
+Edge 1 -> 10:
+  relationship: has_specification
+
+Edge 1 -> 11:
+  relationship: has_specification
+
+Edge 1 -> 12:
+  relationship: has_specification
+
+Edge 1 -> 13:
+  relationship: has_specification
+
+Edge 1 -> 14:
+  relationship: has_specification
+
+Edge 1 -> 15:
+  relationship: has_specification
+
+Edge 2 -> 16:
+  relationship: also_makes
+
+Edge 2 -> 17:
+  relationship: also_makes
+
+Edge 2 -> 18:
+  relationship: also_makes
+

@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}About - Mind Map Generator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-white">
+                <i class="fas fa-info-circle text-info me-3"></i>
+                About Mind Map Generator
+            </h1>
+            <p class="lead text-white-50">
+                A powerful tool for visualizing complex database relationships
+            </p>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="card feature-card mb-5">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4">
+                    <i class="fas fa-project-diagram text-primary me-2"></i>
+                    Project Overview
+                </h3>
+                <p class="card-text lead text-center mb-4">
+                    This application transforms relational database data into interactive mind map visualizations,
+                    making it easy to explore and understand complex relationships between entities.
+                </p>
+
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <i class="fas fa-database fa-2x text-success mb-2"></i>
+                        <h5>MySQL Integration</h5>
+                        <p class="small text-muted">Direct database connectivity with connection pooling</p>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-brain fa-2x text-primary mb-2"></i>
+                        <h5>NetworkX Graphs</h5>
+                        <p class="small text-muted">Advanced graph algorithms for relationship mapping</p>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-magic fa-2x text-warning mb-2"></i>
+                        <h5>Pyvis Visualization</h5>
+                        <p class="small text-muted">Interactive HTML mind maps with physics simulation</p>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-flask fa-2x text-info mb-2"></i>
+                        <h5>Flask Web App</h5>
+                        <p class="small text-muted">Modern web interface with responsive design</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-star me-2"></i>
+                            Key Features
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Interactive Mind Maps:</strong> Drag, zoom, and explore relationships
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Database Integration:</strong> Direct MySQL connectivity with fallback to demo data
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Advanced Search:</strong> Search by car name, features, or specifications
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Car Comparison:</strong> Side-by-side comparison of multiple vehicles
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Export Options:</strong> HTML and PNG formats for sharing
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Responsive Design:</strong> Works on desktop and mobile devices
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-code me-2"></i>
+                            Technical Stack
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6 class="text-primary">Backend</h6>
+                            <ul class="list-unstyled small">
+                                <li><code>Python 3.8+</code> - Core language</li>
+                                <li><code>Flask</code> - Web framework</li>
+                                <li><code>MySQL Connector</code> - Database connectivity</li>
+                                <li><code>NetworkX</code> - Graph algorithms</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="text-success">Frontend</h6>
+                            <ul class="list-unstyled small">
+                                <li><code>Bootstrap 5</code> - CSS framework</li>
+                                <li><code>Pyvis</code> - Interactive visualizations</li>
+                                <li><code>Font Awesome</code> - Icons</li>
+                                <li><code>HTML5/CSS3</code> - Modern web standards</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="text-warning">Visualization</h6>
+                            <ul class="list-unstyled small">
+                                <li><code>Vis.js Network</code> - Interactive graphs</li>
+                                <li><code>Matplotlib</code> - Static visualizations</li>
+                                <li><code>Physics Simulation</code> - Dynamic layouts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Database Schema -->
+        <div class="card mt-5">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-database me-2"></i>
+                    Database Schema
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    The application uses a normalized MySQL database with the following structure:
+                </p>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Core Tables</h6>
+                        <ul class="list-unstyled small">
+                            <li><code>companies</code> - Manufacturer information</li>
+                            <li><code>cars</code> - Vehicle details and specifications</li>
+                            <li><code>features</code> - Available car features</li>
+                            <li><code>specifications</code> - Technical specifications</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-success">Relationship Tables</h6>
+                        <ul class="list-unstyled small">
+                            <li><code>car_features</code> - Car-feature associations</li>
+                            <li><code>car_specifications</code> - Car-spec associations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Sample Data:</strong> The application includes comprehensive sample data for demonstration
+                    when MySQL is not available, featuring cars from Maruti Suzuki, Hyundai, Tata, and Honda.
+                </div>
+            </div>
+        </div>
+
+        <!-- Usage Instructions -->
+        <div class="card mt-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="fas fa-play-circle me-2"></i>
+                    How to Use
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Web Interface</h6>
+                        <ol class="small">
+                            <li>Navigate to the home page</li>
+                            <li>Enter a car name (e.g., "Swift")</li>
+                            <li>Click "Generate Mind Map"</li>
+                            <li>Explore the interactive visualization</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-success">Command Line</h6>
+                        <ol class="small">
+                            <li>Run <code>python app.py --interactive</code></li>
+                            <li>Use commands like <code>car Swift</code></li>
+                            <li>Try <code>compare Swift,Alto</code></li>
+                            <li>Search with <code>feature Airbags</code></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

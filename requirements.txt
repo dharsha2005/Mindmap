@@ -1,0 +1,8 @@
+mysql-connector-python==8.2.0
+networkx==3.2.1
+matplotlib==3.8.2
+pyvis==0.3.2
+numpy==1.26.2
+seaborn==0.13.0
+flask==3.0.0
+pymongo==4.7.2

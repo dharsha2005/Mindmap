@@ -1,0 +1,251 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #0f172a;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FFD93D", "highlight": {"background": "#0f172a", "border": "#FFD93D"}}, "font": {"color": "#e5e7eb"}, "id": 0, "label": "Search: Swift", "shape": "box", "size": 375.0, "title": "Type: Root\u003cbr/\u003eIs_Root: True"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 1, "label": "Swift ZXI+ (2023)", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 820000.0\u003cbr/\u003eCar_Id: 1"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#4ECDC4", "highlight": {"background": "#0f172a", "border": "#4ECDC4"}}, "font": {"color": "#e5e7eb"}, "id": 2, "label": "Maruti Suzuki", "shape": "box", "size": 250.0, "title": "Type: Company\u003cbr/\u003eCompany_Id: 1\u003cbr/\u003eCountry: India"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 3, "label": "Airbags: Dual Airbags", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 1\u003cbr/\u003eDescription: Safety airbags for driver and passengers"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 4, "label": "ABS: ABS with EBD", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 2\u003cbr/\u003eDescription: Anti-lock Braking System"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 5, "label": "Power Steering: Electric", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 3\u003cbr/\u003eDescription: Electric power assisted steering"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 6, "label": "Touchscreen Display: 7-inch", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 7\u003cbr/\u003eDescription: Infotainment touchscreen"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#45B7D1", "highlight": {"background": "#0f172a", "border": "#45B7D1"}}, "font": {"color": "#e5e7eb"}, "id": 7, "label": "Bluetooth Connectivity: Yes", "shape": "box", "size": 187.5, "title": "Type: Feature\u003cbr/\u003eFeature_Id: 8\u003cbr/\u003eDescription: Bluetooth connectivity"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 8, "label": "Engine Capacity: 1197 cc", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 1\u003cbr/\u003eUnit: cc"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 9, "label": "Mileage: 21.79 km/l", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 2\u003cbr/\u003eUnit: km/l"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 10, "label": "Power: 82 bhp", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 3\u003cbr/\u003eUnit: bhp"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 11, "label": "Torque: 112 Nm", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 4\u003cbr/\u003eUnit: Nm"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 12, "label": "Length: 3840 mm", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 5\u003cbr/\u003eUnit: mm"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 13, "label": "Ground Clearance: 180 mm", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 8\u003cbr/\u003eUnit: mm"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 14, "label": "Boot Space: 268 liters", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 9\u003cbr/\u003eUnit: liters"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#96CEB4", "highlight": {"background": "#0f172a", "border": "#96CEB4"}}, "font": {"color": "#e5e7eb"}, "id": 15, "label": "Fuel Tank Capacity: 37 liters", "shape": "box", "size": 187.5, "title": "Type: Specification\u003cbr/\u003eSpec_Id: 10\u003cbr/\u003eUnit: liters"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 16, "label": "Swift ZXI (2022)", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 780000.0\u003cbr/\u003eCar_Id: 2"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 17, "label": "Alto LXi (2023)", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 420000.0\u003cbr/\u003eCar_Id: 3"}, {"borderWidth": 2, "color": {"background": "#1e293b", "border": "#FF6B6B", "highlight": {"background": "#0f172a", "border": "#FF6B6B"}}, "font": {"color": "#e5e7eb"}, "id": 18, "label": "WagonR ZXI (2023)", "shape": "box", "size": 312.5, "title": "Type: Car\u003cbr/\u003ePrice: 580000.0\u003cbr/\u003eCar_Id: 4"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 0, "label": "", "title": "search_result", "to": 1}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "made_by", "to": 2}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 3}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 4}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 5}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 6}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_feature", "to": 7}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 8}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 9}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 10}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 11}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 12}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 13}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 14}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 1, "label": "", "title": "has_specification", "to": 15}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 16}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 17}, {"arrows": "to", "color": {"color": "#666666", "highlight": "#000000"}, "font": {"align": "middle", "size": 10}, "from": 2, "label": "", "title": "also_makes", "to": 18}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": true, "stabilization": {"iterations": 150}, "barnesHut": {"gravitationalConstant": -9000, "centralGravity": 0.35, "springLength": 120, "springConstant": 0.03, "damping": 0.12}}, "nodes": {"shape": "box", "borderWidth": 1, "borderWidthSelected": 2, "color": {"border": "#0f172a", "background": "#1e293b", "highlight": {"border": "#38bdf8", "background": "#0f172a"}}, "font": {"size": 16, "color": "#e5e7eb", "face": "SegoeUI", "multi": "html"}, "margin": 10, "shadow": {"enabled": true, "color": "rgba(15,23,42,0.6)", "size": 10, "x": 0, "y": 4}}, "edges": {"width": 1.5, "color": {"color": "#64748b", "highlight": "#e5e7eb"}, "smooth": {"type": "cubicBezier", "roundness": 0.25}}, "interaction": {"hover": true, "tooltipDelay": 150, "zoomView": true, "dragView": true, "multiselect": true, "navigationButtons": true, "keyboard": {"enabled": true, "bindToWindow": true}}, "layout": {"improvedLayout": true}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    
+<script type="text/javascript">
+(function() {
+  // Ensure network is available from Pyvis
+  if (typeof network === "undefined" || !network.body || !network.body.data) {
+    return;
+  }
+
+  const nodesDataSet = network.body.data.nodes;
+  const edgesDataSet = network.body.data.edges;
+  if (!nodesDataSet || !edgesDataSet) {
+    return;
+  }
+
+  const allNodes = nodesDataSet.get();
+  const allEdges = edgesDataSet.get();
+
+  if (!allNodes.length) {
+    return;
+  }
+
+  // Build adjacency list
+  const neighbors = {};
+  allNodes.forEach(n => {
+    neighbors[n.id] = new Set();
+  });
+  allEdges.forEach(e => {
+    if (!neighbors[e.from]) { neighbors[e.from] = new Set(); }
+    if (!neighbors[e.to]) { neighbors[e.to] = new Set(); }
+    neighbors[e.from].add(e.to);
+    neighbors[e.to].add(e.from);
+  });
+
+  // Detect root nodes by title containing "Type: Root"
+  const rootIds = allNodes
+    .filter(n => (n.title || "").indexOf("Type: Root") !== -1)
+    .map(n => n.id);
+
+  if (!rootIds.length) {
+    return;
+  }
+
+  // Hide everything initially
+  nodesDataSet.update(allNodes.map(n => ({ id: n.id, hidden: true })));
+  edgesDataSet.update(allEdges.map(e => ({ id: e.id, hidden: true })));
+
+  // Build BFS levels starting from all roots
+  const visited = new Set(rootIds);
+  const levels = [];
+  let frontier = rootIds.slice();
+
+  if (frontier.length) {
+    levels.push(frontier.slice());
+  }
+
+  while (frontier.length) {
+    const next = [];
+    frontier.forEach(id => {
+      (neighbors[id] || []).forEach(nb => {
+        if (!visited.has(nb)) {
+          visited.add(nb);
+          next.push(nb);
+        }
+      });
+    });
+    if (!next.length) {
+      break;
+    }
+    levels.push(next);
+    frontier = next;
+  }
+
+  function showLevel(levelIndex) {
+    const levelNodeIds = levels[levelIndex] || [];
+    if (!levelNodeIds.length) {
+      return;
+    }
+
+    // Unhide nodes for this level
+    const nodeUpdates = levelNodeIds.map(id => ({ id: id, hidden: false }));
+    nodesDataSet.update(nodeUpdates);
+
+    // Unhide edges whose endpoints are now both visible
+    const visibleIds = new Set();
+    nodesDataSet.get().forEach(n => {
+      if (!n.hidden) {
+        visibleIds.add(n.id);
+      }
+    });
+
+    const edgeUpdates = [];
+    edgesDataSet.get().forEach(e => {
+      if (visibleIds.has(e.from) && visibleIds.has(e.to)) {
+        edgeUpdates.push({ id: e.id, hidden: false });
+      }
+    });
+    if (edgeUpdates.length) {
+      edgesDataSet.update(edgeUpdates);
+    }
+  }
+
+  const stepDelay = 1200; // ms between levels
+  let currentLevel = 0;
+
+  // Start after stabilization so motion feels smooth
+  network.once("stabilizationIterationsDone", function () {
+    showLevel(0);
+    currentLevel = 1;
+
+    function step() {
+      if (currentLevel >= levels.length) {
+        return;
+      }
+      showLevel(currentLevel);
+      currentLevel += 1;
+      if (currentLevel < levels.length) {
+        setTimeout(step, stepDelay);
+      }
+    }
+
+    setTimeout(step, stepDelay);
+  });
+})();
+</script>
+</body>
+</html>
