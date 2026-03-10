@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mindmap-generator
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn web_app:app
+    envVars:
+      - key: MONGODB_URI
+        value: mongodb+srv://onlytamilan6_db_user:08-Aug-05@cluster0.irjjr71.mongodb.net/car_mindmap?retryWrites=true&w=majority&appName=Cluster0
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        value: 10000
+      - key: LOG_LEVEL
+        value: INFO
+    autoDeploy: true
