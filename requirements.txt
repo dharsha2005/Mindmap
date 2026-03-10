@@ -4,6 +4,7 @@ matplotlib==3.8.2
 pyvis==0.3.2
 numpy==1.26.2
 seaborn==0.13.0
-pymongo==4.7.2          # keep ONE version only
+pymongo==4.7.2
 python-dotenv==1.0.0
 flask==3.0.0
+gunicorn==21.2.0
